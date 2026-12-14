@@ -1,0 +1,27 @@
+# Inserts the temporary media input bridge into the current DSH profile.
+#
+# The example targets below match the author's DSH setup.  Edit provider/model
+# (and optionally baseURL/apiKeyEnv) to match your own llm-pi-ai provider rows.
+# No API key is stored here: apiKeyEnv is resolved through DSH's credential
+# service (falling back to the process environment).
+- insert:
+    - id: media-input-bridge
+      name: dsh-media-input-bridge
+      config:
+        targets:
+          - provider: dmx
+            model: gpt-6.3-astra
+            api: responses
+            baseURL: https://www.dmxapi.cn/v1
+            apiKeyEnv: DMX_API_KEY
+          - provider: lmstudio
+            model: gemma4-12b-qat-uncensored-hauhaucs-balanced@q4_k_m
+            api: chat
+            baseURL: http://127.0.0.1:1234/v1
+            apiKeyEnv: LMSTUDIO_API_KEY
+        video:
+          maxFrames: 8
+          frameHeight: 512
+          includeAudio: true
+          includeFrames: true
+        maxMediaBytes: 41943040

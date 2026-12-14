@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Media input bridge (temporary)",
+    "description": "Temporary compatibility shim for DSH 0.3.0-rc.1: passes uploaded audio and video files to configured OpenAI-compatible models. Uninstall once DSH supports audio/video input natively."
+  }
+}
